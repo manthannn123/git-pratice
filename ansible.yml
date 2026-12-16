@@ -1,0 +1,16 @@
+# create ansible code to install nginx on amazon linux
+---
+- name: this code is to build and configure webserver
+  hosts: all
+  become: true
+
+  tasks:
+    - name: update repo
+        apt:
+          name: *
+          state: latest
+    
+    - name: istall nginx
+      yum:
+        name: nginx
+        state: present
